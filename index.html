@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOPS Studio — Honest Product Studio | Semarang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --g-dark: #1E3A0F;
+    --g-mid: #2D5016;
+    --g-light: #4A7A28;
+    --g-pale: #6B9C3F;
+    --cream: #F5F0E8;
+    --cream-dark: #EDE5D5;
+    --gold: #C9A84C;
+    --gold-l: #E2C97A;
+    --gold-pale: #F5E9C5;
+    --white: #FDFAF6;
+    --text: #1A1A14;
+    --text-m: #4A4A3A;
+    --text-s: #7A7A6A;
+    --border: #DDD5C0;
+    --shadow: 0 4px 24px rgba(30,58,15,0.10);
+    --shadow-lg: 0 12px 48px rgba(30,58,15,0.16);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(30,58,15,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 68px;
+    transition: all 0.3s;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    color: var(--g-dark); font-size: 18px;
+    box-shadow: 0 0 0 2px rgba(201,168,76,0.3);
+  }
+  .logo-text { color: white; }
+  .logo-name { display: block; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; line-height: 1.1; }
+  .logo-sub { display: block; font-size: 9px; letter-spacing: 3px; color: var(--gold-l); }
+  nav ul { list-style: none; display: flex; align-items: center; gap: 2rem; }
+  nav ul a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13px; font-weight: 400; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold-l); }
+  .nav-cta { background: var(--gold) !important; color: var(--g-dark) !important; padding: 9px 22px; border-radius: 4px; font-weight: 600 !important; font-size: 13px !important; }
+  .nav-cta:hover { background: var(--gold-l) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--g-dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 68px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 60%, rgba(74,122,40,0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 30%, rgba(201,168,76,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-content { padding: 5rem 3rem 5rem 5rem; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-l); font-size: 11px; letter-spacing: 2.5px;
+    padding: 7px 18px; border-radius: 2px; margin-bottom: 2rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    color: white; line-height: 1.1; margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+  .hero h1 em { color: var(--gold-l); font-style: italic; }
+  .hero-tagline {
+    font-size: 15px; color: rgba(255,255,255,0.62); line-height: 1.75;
+    max-width: 440px; margin-bottom: 2.5rem;
+    border-left: 2px solid var(--gold); padding-left: 1.25rem;
+  }
+  .hero-loc {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 2.5rem;
+  }
+  .hero-loc svg { color: var(--gold); }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .btn-gold { background: var(--gold); color: var(--g-dark); font-weight: 600; }
+  .btn-gold:hover { background: var(--gold-l); transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: white; background: transparent; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .btn-green { background: var(--g-mid); color: white; font-weight: 500; }
+  .btn-green:hover { background: var(--g-light); }
+  .btn-wa { background: #22C55E; color: white; font-weight: 600; }
+  .btn-wa:hover { background: #16A34A; }
+
+  .hero-visual { position: relative; height: 100vh; }
+  .hero-mosaic {
+    position: absolute; inset: 68px 0 0 0;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+  .mosaic-cell { overflow: hidden; position: relative; }
+  .mosaic-cell img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: brightness(0.85) saturate(1.1);
+  }
+  .mosaic-cell:hover img { transform: scale(1.04); filter: brightness(0.95) saturate(1.2); }
+  .mosaic-label {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(30,58,15,0.85); color: var(--gold-l);
+    font-size: 10px; letter-spacing: 2px; padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  /* ─── STATS ─── */
+  .stats {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center;
+    padding: 2.5rem 3rem; gap: 4rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--g-dark); line-height: 1; }
+  .stat-l { font-size: 11px; color: var(--text-s); letter-spacing: 1px; margin-top: 4px; }
+  .stat-div { width: 1px; background: var(--border); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 5rem 5rem; }
+  .sec-label { font-size: 11px; letter-spacing: 3px; color: var(--g-pale); text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+  .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--g-dark); margin-bottom: 1rem; line-height: 1.2; font-weight: 600; }
+  .sec-desc { color: var(--text-m); font-size: 15px; line-height: 1.75; max-width: 560px; }
+  .sec-head { margin-bottom: 3rem; }
+
+  /* ─── TEMA ─── */
+  #tema { background: var(--white); }
+  .tema-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .tema-card {
+    border-radius: 8px; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--border); background: white;
+    transition: all 0.3s; box-shadow: var(--shadow);
+  }
+  .tema-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .tema-img { height: 220px; position: relative; overflow: hidden; }
+  .tema-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .tema-card:hover .tema-img img { transform: scale(1.08); }
+  .tema-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(30,58,15,0.7) 0%, transparent 50%);
+  }
+  .tema-cat {
+    position: absolute; bottom: 12px; left: 12px;
+    background: var(--gold); color: var(--g-dark);
+    font-size: 10px; letter-spacing: 1.5px; font-weight: 600;
+    padding: 4px 12px; border-radius: 2px;
+  }
+  .tema-body { padding: 1.25rem; }
+  .tema-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--g-dark); margin-bottom: 0.5rem; }
+  .tema-desc { font-size: 12.5px; color: var(--text-s); line-height: 1.65; }
+  .tema-price { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--g-light); }
+
+  /* ─── GALERI ─── */
+  #galeri { background: var(--cream); }
+  .galeri-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 2.5rem; }
+  .gtab {
+    padding: 12px 28px; font-size: 13px; cursor: pointer;
+    border: none; background: none; color: var(--text-s);
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+  .gtab.active { color: var(--g-dark); font-weight: 600; border-bottom-color: var(--g-dark); }
+  .gtab:hover:not(.active) { color: var(--g-light); }
+  .galeri-panel { display: none; }
+  .galeri-panel.active { display: block; }
+  .galeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .gal-item {
+    border-radius: 6px; overflow: hidden; position: relative;
+    aspect-ratio: 3/4; cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .gal-item:hover img { transform: scale(1.06); }
+  .gal-item-overlay {
+    position: absolute; inset: 0;
+    background: rgba(30,58,15,0.65);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  }
+  .gal-item:hover .gal-item-overlay { opacity: 1; }
+  .gal-item-overlay span { color: white; font-size: 13px; letter-spacing: 1.5px; }
+  .gal-item-overlay svg { color: var(--gold-l); }
+
+  /* ─── ALUR ─── */
+  #alur { background: var(--white); }
+  .alur-wrap { display: flex; align-items: flex-start; gap: 0; }
+  .alur-step { flex: 1; text-align: center; padding: 1.5rem 1rem; position: relative; }
+  .alur-step:not(:last-child)::after {
+    content: '';
+    position: absolute; top: 32px; right: -2px;
+    width: calc(100% - 60px); left: 50%;
+    height: 2px;
+    background: linear-gradient(to right, var(--g-light), var(--gold));
+    opacity: 0.3;
+  }
+  .step-circle {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: white; border: 2px solid var(--g-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem; font-size: 24px; position: relative; z-index: 1;
+    box-shadow: 0 4px 12px rgba(45,80,22,0.12);
+  }
+  .step-num-badge {
+    position: absolute; top: -4px; right: -4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold); color: var(--g-dark);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-weight: 600; font-size: 14px; color: var(--g-dark); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 12px; color: var(--text-s); line-height: 1.6; }
+
+  /* ─── PERALATAN ─── */
+  #peralatan { background: var(--g-dark); color: white; }
+  #peralatan .sec-title { color: white; }
+  #peralatan .sec-label { color: var(--gold-l); }
+  .prl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .prl-img-wrap { border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .prl-img-wrap img { width: 100%; height: 400px; object-fit: cover; filter: brightness(0.9); }
+  .prl-list { list-style: none; margin-top: 2rem; display: grid; gap: 1rem; }
+  .prl-list li {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem; border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px; color: rgba(255,255,255,0.8);
+  }
+  .prl-icon { font-size: 22px; }
+
+  /* ─── HARGA ─── */
+  #harga { background: var(--cream); }
+  .harga-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .price-card {
+    background: var(--g-dark); color: white; border-radius: 12px;
+    padding: 2.5rem; box-shadow: var(--shadow-lg);
+    position: relative; overflow: hidden;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+  }
+  .price-tag { font-size: 11px; letter-spacing: 3px; color: var(--gold-l); margin-bottom: 0.5rem; }
+  .price-big { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: var(--gold-l); line-height: 1; }
+  .price-unit { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
+  .price-min { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 0.25rem; }
+  .price-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 1.5rem 0; }
+  .price-table { width: 100%; }
+  .price-table tr td { padding: 8px 0; font-size: 14px; }
+  .price-table tr td:first-child { color: rgba(255,255,255,0.6); }
+  .price-table tr td:last-child { text-align: right; color: var(--gold-l); font-weight: 600; }
+  .ketentuan-wrap { }
+  .ket-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--g-dark); margin-bottom: 1.25rem; }
+  .ket-list { list-style: none; display: grid; gap: 0.75rem; }
+  .ket-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; color: var(--text-m); line-height: 1.5;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+  }
+  .ket-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 5px; }
+
+  /* ─── ETIKA ─── */
+  #etika { background: var(--white); }
+  .etika-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .etika-card {
+    background: white; border: 1px solid var(--border); border-radius: 8px;
+    padding: 1.5rem; display: flex; gap: 1rem;
+    box-shadow: var(--shadow); transition: all 0.25s;
+  }
+  .etika-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--g-light); }
+  .etika-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: var(--cream); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; font-size: 20px;
+    border: 1px solid var(--border);
+  }
+  .etika-title { font-weight: 600; font-size: 14px; color: var(--g-dark); margin-bottom: 0.3rem; }
+  .etika-desc { font-size: 12.5px; color: var(--text-s); line-height: 1.6; }
+
+  /* ─── BOOKING FORM ─── */
+  #booking { background: var(--g-dark); }
+  #booking .sec-title { color: white; }
+  #booking .sec-label { color: var(--gold-l); }
+  #booking .sec-desc { color: rgba(255,255,255,0.6); }
+  .booking-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .booking-info { }
+  .booking-contact { margin-top: 2.5rem; display: grid; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 1rem 1.25rem;
+    text-decoration: none; color: white;
+    transition: all 0.2s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,0.09); border-color: rgba(201,168,76,0.4); }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .ci-wa { background: rgba(34,197,94,0.2); }
+  .ci-loc { background: rgba(201,168,76,0.2); }
+  .ci-time { background: rgba(74,122,40,0.2); }
+  .contact-label { font-size: 10px; letter-spacing: 1.5px; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+  .contact-val { font-size: 14px; font-weight: 500; }
+
+  /* FORM */
+  .booking-form-wrap {
+    background: white; border-radius: 12px; padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--g-dark); margin-bottom: 0.25rem; }
+  .form-sub { font-size: 13px; color: var(--text-s); margin-bottom: 2rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--text-m); letter-spacing: 0.5px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 11px 14px; border-radius: 6px;
+    border: 1.5px solid var(--border); background: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--g-light); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select { cursor: pointer; }
+  .tema-checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .tema-check {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-m); cursor: pointer;
+    padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .tema-check input { width: 16px; height: 16px; accent-color: var(--g-light); cursor: pointer; }
+  .tema-check:has(input:checked) { border-color: var(--g-light); background: rgba(74,122,40,0.06); color: var(--g-dark); font-weight: 500; }
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--g-dark); color: white;
+    border: none; border-radius: 6px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; margin-top: 0.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .form-submit:hover { background: var(--g-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(45,80,22,0.25); }
+  .form-success {
+    display: none; text-align: center; padding: 2rem;
+    background: rgba(74,122,40,0.08); border-radius: 8px;
+    border: 1px solid rgba(74,122,40,0.2); margin-top: 1rem;
+  }
+  .form-success .success-icon { font-size: 3rem; margin-bottom: 0.75rem; display: block; }
+  .form-success p { color: var(--g-dark); font-size: 14px; }
+  .form-success strong { font-size: 16px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #111A08;
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 5rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+  .footer-brand .logo-name { color: var(--gold-l); font-size: 20px; }
+  .footer-brand .logo-sub { color: rgba(255,255,255,0.35); }
+  .footer-tagline { color: rgba(255,255,255,0.45); font-size: 13px; line-height: 1.7; margin-top: 1rem; max-width: 300px; }
+  .footer-col h4 { color: white; font-size: 13px; font-weight: 600; letter-spacing: 1px; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: grid; gap: 0.6rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-l); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom span { font-size: 12px; }
+  .footer-gold { color: var(--gold-l); }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.92);
+    align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 85vw; max-height: 85vh; object-fit: contain; border-radius: 4px; }
+  .lightbox-close {
+    position: absolute; top: 2rem; right: 2rem;
+    background: rgba(255,255,255,0.1); border: none; color: white;
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    font-size: 20px; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--g-dark); color: white; padding: 1rem 2rem;
+    border-radius: 8px; font-size: 14px; z-index: 9998;
+    border: 1px solid rgba(201,168,76,0.3);
+    transition: transform 0.4s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .tema-grid { grid-template-columns: 1fr 1fr; }
+    .galeri-grid { grid-template-columns: 1fr 1fr; }
+    .harga-grid, .booking-grid, .prl-grid { grid-template-columns: 1fr; }
+    .etika-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="Foto produk">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Pesanan berhasil dikirim via WhatsApp!</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">H</div>
+    <div class="logo-text">
+      <span class="logo-name">HOPS STUDIO</span>
+      <span class="logo-sub">HONEST PRODUCT STUDIO</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#tema">Tema Foto</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#booking">Kontak</a></li>
+    <li><a href="#booking" class="nav-cta">Pesan Sekarang</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">MINI STUDIO FOTO PRODUK UMKM</div>
+    <h1>Foto <em>Jujur,</em><br>Produk <em>Terpercaya</em></h1>
+    <p class="hero-tagline">"Foto menarik tanpa menipu konsumen" — Tampilkan produkmu secara profesional, jujur, dan estetik agar dipercaya pembeli.</p>
+    <div class="hero-loc">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="color:var(--gold)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Gunungpati, Semarang — dekat kampus UNNES
+    </div>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-gold">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        Pesan Foto Sekarang
+      </a>
+      <a href="#galeri" class="btn btn-ghost">Lihat Galeri →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-mosaic">
+      <div class="mosaic-cell">
+        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=80" alt="Fashion products" loading="lazy">
+        <span class="mosaic-label">FASHION</span>
+      </div>
+      <div class="mosaic-cell">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Makeup skincare" loading="lazy">
+        <span class="mosaic-label">MAKE UP</span>
+      </div>
+      <div class="mosaic-cell">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Food photography" loading="lazy">
+        <span class="mosaic-label">FOOD & DRINK</span>
+      </div>
+      <div class="mosaic-cell">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="General product" loading="lazy">
+        <span class="mosaic-label">UMUM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Tema Foto</div></div>
+  <div class="stat-div"></div>
+  <div class="stat"><div class="stat-n">Rp5K</div><div class="stat-l">Per Foto</div></div>
+  <div class="stat-div"></div>
+  <div class="stat"><div class="stat-n">1–2</div><div class="stat-l">Hari Kerja</div></div>
+  <div class="stat-div"></div>
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Foto Produk Asli</div></div>
+  <div class="stat-div"></div>
+  <div class="stat"><div class="stat-n">Min.5</div><div class="stat-l">Foto Per Order</div></div>
+</div>
+
+<!-- TEMA FOTO -->
+<section id="tema">
+  <div class="sec-head">
+    <span class="sec-label">Pilihan Tema</span>
+    <h2 class="sec-title">4 Tema untuk Semua Jenis Produk</h2>
+    <p class="sec-desc">Setiap tema dilengkapi properti, background, dan pencahayaan yang dirancang khusus sesuai karakter produkmu.</p>
+  </div>
+  <div class="tema-grid">
+    <div class="tema-card">
+      <div class="tema-img">
+        <img src="https://images.unsplash.com/photo-1547481887-a26e2cacbc95?w=600&q=80" alt="Fashion foto produk" loading="lazy">
+        <div class="tema-img-overlay"></div>
+        <span class="tema-cat">FASHION</span>
+      </div>
+      <div class="tema-body">
+        <div class="tema-name">Fashion & Aksesoris</div>
+        <div class="tema-desc">Tas, sepatu, pakaian, perhiasan — background neutral elegan & lighting yang menonjolkan tekstur bahan asli.</div>
+        <div class="tema-price">✓ Tersedia · Rp5.000/foto</div>
+      </div>
+    </div>
+    <div class="tema-card">
+      <div class="tema-img">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&q=80" alt="Makeup skincare foto produk" loading="lazy">
+        <div class="tema-img-overlay"></div>
+        <span class="tema-cat">MAKE UP & SKINCARE</span>
+      </div>
+      <div class="tema-body">
+        <div class="tema-name">Make Up & Skincare</div>
+        <div class="tema-desc">Kosmetik, skincare, perawatan tubuh — tampil bersih, elegan dengan warna akurat sesuai produk asli.</div>
+        <div class="tema-price">✓ Tersedia · Rp5.000/foto</div>
+      </div>
+    </div>
+    <div class="tema-card">
+      <div class="tema-img">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Food drink foto produk" loading="lazy">
+        <div class="tema-img-overlay"></div>
+        <span class="tema-cat">FOOD & DRINK</span>
+      </div>
+      <div class="tema-body">
+        <div class="tema-name">Makanan & Minuman</div>
+        <div class="tema-desc">Kuliner, minuman, camilan — plating natural & props yang membangkitkan selera tanpa manipulasi berlebihan.</div>
+        <div class="tema-price">✓ Tersedia · Rp5.000/foto</div>
+      </div>
+    </div>
+    <div class="tema-card">
+      <div class="tema-img">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt="General product foto" loading="lazy">
+        <div class="tema-img-overlay"></div>
+        <span class="tema-cat">UMUM</span>
+      </div>
+      <div class="tema-body">
+        <div class="tema-name">Produk Umum</div>
+        <div class="tema-desc">Elektronik, perlengkapan rumah, tas, aksesoris — clean background profesional, cocok semua marketplace.</div>
+        <div class="tema-price">✓ Tersedia · Rp5.000/foto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <div class="sec-head">
+    <span class="sec-label">Contoh Hasil Foto</span>
+    <h2 class="sec-title">Galeri Hasil Tiap Tema</h2>
+    <p class="sec-desc">Foto 100% produk asli — warna, detail, dan kondisi produk ditampilkan sesuai kenyataan.</p>
+  </div>
+  <div class="galeri-tabs">
+    <button class="gtab active" onclick="switchGaleri('fashion', this)">Fashion</button>
+    <button class="gtab" onclick="switchGaleri('makeup', this)">Make Up & Skincare</button>
+    <button class="gtab" onclick="switchGaleri('food', this)">Food & Drink</button>
+    <button class="gtab" onclick="switchGaleri('umum', this)">Umum</button>
+  </div>
+
+  <div class="galeri-panel active" id="gal-fashion">
+    <div class="galeri-grid">
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=80" alt="Tas fashion">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80" alt="Sepatu fashion">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" alt="Tas kulit">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Fashion outfit">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="galeri-panel" id="gal-makeup">
+    <div class="galeri-grid">
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Makeup palette">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=600&q=80" alt="Skincare products">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600&q=80" alt="Lipstik kosmetik">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80" alt="Skincare serum">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="galeri-panel" id="gal-food">
+    <div class="galeri-grid">
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger food photography">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Minuman kopi iced">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Makanan flat lay">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80" alt="Makanan jajanan">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="galeri-panel" id="gal-umum">
+    <div class="galeri-grid">
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Tas ransel backpack">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt="Sepatu sport">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Jam tangan">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Headphone elektronik">
+        <div class="gal-item-overlay"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg><span>LIHAT FOTO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUR LAYANAN -->
+<section id="alur" style="background:var(--white);">
+  <div class="sec-head" style="text-align:center; max-width:none;">
+    <span class="sec-label" style="display:block;text-align:center;">Cara Kerja</span>
+    <h2 class="sec-title" style="text-align:center;max-width:none;">Alur Layanan Simpel & Cepat</h2>
+  </div>
+  <div class="alur-wrap">
+    <div class="alur-step">
+      <div class="step-circle">📦<div class="step-num-badge">1</div></div>
+      <div class="step-title">Produk Diterima</div>
+      <div class="step-desc">Antar langsung ke studio atau kirim via ekspedisi ke alamat kami di Gunungpati, Semarang</div>
+    </div>
+    <div class="alur-step">
+      <div class="step-circle">🎨<div class="step-num-badge">2</div></div>
+      <div class="step-title">Pilih Tema & Konsep</div>
+      <div class="step-desc">Konsultasi via WA, pilih tema foto yang paling cocok untuk produkmu</div>
+    </div>
+    <div class="alur-step">
+      <div class="step-circle">📸<div class="step-num-badge">3</div></div>
+      <div class="step-title">Proses Foto</div>
+      <div class="step-desc">Studio, softbox lighting, background & props profesional disiapkan tim kami</div>
+    </div>
+    <div class="alur-step">
+      <div class="step-circle">✏️<div class="step-num-badge">4</div></div>
+      <div class="step-title">Edit Ringan</div>
+      <div class="step-desc">Editing minimal, tidak manipulatif — warna & detail produk tetap sesuai asli</div>
+    </div>
+    <div class="alur-step">
+      <div class="step-circle">☁️<div class="step-num-badge">5</div></div>
+      <div class="step-title">Hasil Dikirim</div>
+      <div class="step-desc">File digital resolusi tinggi dikirim via WhatsApp / Google Drive dalam 1–2 hari kerja</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERALATAN -->
+<section id="peralatan">
+  <div class="prl-grid">
+    <div>
+      <span class="sec-label">Studio Kami</span>
+      <h2 class="sec-title">Peralatan Profesional,<br>Harga UMKM</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,0.65);">Kami menggunakan peralatan studio lengkap untuk memastikan hasil foto berkualitas tinggi meski dengan harga yang terjangkau.</p>
+      <ul class="prl-list">
+        <li><span class="prl-icon">📷</span> Camera & Smartphone resolusi tinggi</li>
+        <li><span class="prl-icon">💡</span> Lighting Softbox profesional</li>
+        <li><span class="prl-icon">🎯</span> Tripod & stabilizer presisi</li>
+        <li><span class="prl-icon">🖼️</span> Background & properti beragam tema</li>
+        <li><span class="prl-icon">🪞</span> Meja foto & reflector</li>
+      </ul>
+    </div>
+    <div class="prl-img-wrap">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Studio foto setup" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga">
+  <div class="sec-head">
+    <span class="sec-label">Paket Harga</span>
+    <h2 class="sec-title">Transparan & Terjangkau</h2>
+    <p class="sec-desc">Tidak ada biaya tersembunyi. Semua harga jelas, cocok untuk UMKM skala kecil hingga menengah.</p>
+  </div>
+  <div class="harga-grid">
+    <div class="price-card">
+      <div class="price-tag">HARGA PER FOTO HASIL JADI</div>
+      <div class="price-big">Rp5.000</div>
+      <div class="price-unit">per foto · semua tema</div>
+      <div class="price-min">*Minimal order 5 foto = Rp25.000</div>
+      <hr class="price-divider">
+      <table class="price-table">
+        <tr><td>5 foto</td><td>Rp 25.000</td></tr>
+        <tr><td>10 foto</td><td>Rp 50.000</td></tr>
+        <tr><td>20 foto</td><td>Rp 100.000</td></tr>
+        <tr><td>50 foto</td><td>Rp 250.000</td></tr>
+      </table>
+      <hr class="price-divider">
+      <a href="#booking" class="btn btn-gold" style="width:100%; justify-content:center; margin-top:0.5rem;">Pesan Sekarang →</a>
+    </div>
+    <div class="ketentuan-wrap">
+      <div class="ket-title">Ketentuan Layanan</div>
+      <ul class="ket-list">
+        <li><span class="ket-dot"></span>Harga berlaku per 1 foto hasil jadi, semua tema</li>
+        <li><span class="ket-dot"></span>Minimal pemesanan 5 foto (Rp25.000)</li>
+        <li><span class="ket-dot"></span>Revisi minor 1 kali sudah termasuk dalam harga</li>
+        <li><span class="ket-dot"></span>Estimasi pengerjaan 1–2 hari kerja</li>
+        <li><span class="ket-dot"></span>Produk bisa diantar ke studio atau dikirim via ekspedisi</li>
+        <li><span class="ket-dot"></span>File dikirim via WhatsApp atau Google Drive</li>
+        <li><span class="ket-dot"></span>Warna dan detail produk dijamin sesuai asli — tidak dimanipulasi</li>
+        <li><span class="ket-dot"></span>Untuk order > 30 foto, hubungi kami untuk penawaran spesial</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRINSIP ETIKA -->
+<section id="etika">
+  <div class="sec-head" style="text-align:center;">
+    <span class="sec-label" style="display:block;text-align:center;">Prinsip Kami</span>
+    <h2 class="sec-title" style="text-align:center;max-width:none;">Honest Product Studio</h2>
+    <p class="sec-desc" style="margin:0 auto;text-align:center;">"Jujur dalam Foto, Terpercaya di Setiap Produk" — komitmen kami kepada setiap seller dan buyer.</p>
+  </div>
+  <div class="etika-grid">
+    <div class="etika-card"><div class="etika-icon">✅</div><div><div class="etika-title">Foto 100% Produk Asli</div><div class="etika-desc">Tidak menggunakan foto stok atau manipulasi produk palsu</div></div></div>
+    <div class="etika-card"><div class="etika-icon">🎨</div><div><div class="etika-title">Tidak Edit Berlebihan</div><div class="etika-desc">Warna, tekstur, dan detail produk tetap sesuai kondisi nyata</div></div></div>
+    <div class="etika-card"><div class="etika-icon">🤝</div><div><div class="etika-title">Transparan & Jujur</div><div class="etika-desc">Membangun kepercayaan antara penjual dan pembeli marketplace</div></div></div>
+    <div class="etika-card"><div class="etika-icon">⭐</div><div><div class="etika-title">Berkualitas Nyata</div><div class="etika-desc">Standar kualitas foto yang konsisten di setiap sesi pemotretan</div></div></div>
+    <div class="etika-card"><div class="etika-icon">🌿</div><div><div class="etika-title">Bisnis Beretika</div><div class="etika-desc">Bisnis yang bertanggung jawab terhadap ekosistem UMKM lokal</div></div></div>
+    <div class="etika-card"><div class="etika-icon">🏆</div><div><div class="etika-title">Terpercaya</div><div class="etika-desc">Reputasi dibangun dari kepuasan dan kepercayaan klien jangka panjang</div></div></div>
+  </div>
+</section>
+
+<!-- BOOKING / CONTACT -->
+<section id="booking">
+  <div class="booking-grid">
+    <div class="booking-info">
+      <span class="sec-label">Hubungi Kami</span>
+      <h2 class="sec-title">Pesan Foto Produkmu Sekarang</h2>
+      <p class="sec-desc">Isi form di samping atau langsung hubungi kami via WhatsApp. Konsultasi gratis, tanpa biaya tambahan!</p>
+      <div class="booking-contact">
+        <a href="https://wa.me/6283112931086" target="_blank" class="contact-item">
+          <div class="contact-icon ci-wa">
+            <svg width="22" height="22" fill="#22C55E" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.604L0 24l6.587-1.732A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.518-5.16-1.419l-.371-.22-3.844 1.008 1.03-3.753-.242-.386A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">WHATSAPP</div>
+            <div class="contact-val">0831-1293-1086</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-icon ci-loc">
+            <svg width="22" height="22" fill="var(--gold)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">LOKASI STUDIO</div>
+            <div class="contact-val">Gunungpati, Semarang (dekat UNNES)</div>
+          </div>
+        </div>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-icon ci-time">
+            <svg width="22" height="22" fill="var(--g-pale)" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">JAM OPERASIONAL</div>
+            <div class="contact-val">Senin–Sabtu, 08.00–17.00 WIB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form-wrap">
+      <div class="form-title">Form Pemesanan Foto</div>
+      <div class="form-sub">Isi form di bawah, kami akan langsung konfirmasi via WhatsApp</div>
+      <div id="formArea">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>NAMA LENGKAP *</label>
+            <input type="text" id="nama" placeholder="cth: Budi Santoso" required>
+          </div>
+          <div class="form-group">
+            <label>NO. WHATSAPP *</label>
+            <input type="tel" id="wa" placeholder="cth: 08123456789" required>
+          </div>
+          <div class="form-group form-full">
+            <label>NAMA TOKO / BRAND</label>
+            <input type="text" id="toko" placeholder="cth: Toko Cantik Semarang">
+          </div>
+          <div class="form-group form-full">
+            <label>TEMA FOTO YANG DIINGINKAN *</label>
+            <div class="tema-checkboxes">
+              <label class="tema-check"><input type="checkbox" name="tema" value="Fashion"> 👗 Fashion & Aksesoris</label>
+              <label class="tema-check"><input type="checkbox" name="tema" value="Make Up"> 💄 Make Up & Skincare</label>
+              <label class="tema-check"><input type="checkbox" name="tema" value="Food"> 🍔 Food & Drink</label>
+              <label class="tema-check"><input type="checkbox" name="tema" value="Umum"> 📦 Produk Umum</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>JUMLAH FOTO *</label>
+            <select id="jumlah">
+              <option value="">-- Pilih jumlah --</option>
+              <option value="5">5 foto — Rp25.000</option>
+              <option value="10">10 foto — Rp50.000</option>
+              <option value="15">15 foto — Rp75.000</option>
+              <option value="20">20 foto — Rp100.000</option>
+              <option value="30">30 foto — Rp150.000</option>
+              <option value="50">50 foto — Rp250.000</option>
+              <option value="custom">Jumlah lain (diskusi)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>CARA PENGIRIMAN PRODUK</label>
+            <select id="pengiriman">
+              <option value="antar">Antar langsung ke studio</option>
+              <option value="ekspedisi">Kirim via ekspedisi</option>
+            </select>
+          </div>
+          <div class="form-group form-full">
+            <label>DESKRIPSI PRODUK & CATATAN</label>
+            <textarea id="catatan" placeholder="Ceritakan produkmu, referensi foto, atau catatan khusus..."></textarea>
+          </div>
+        </div>
+        <button class="form-submit" onclick="submitBooking()">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.604L0 24l6.587-1.732A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.518-5.16-1.419l-.371-.22-3.844 1.008 1.03-3.753-.242-.386A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Kirim Pesanan via WhatsApp
+        </button>
+        <div id="formSuccess" class="form-success">
+          <span class="success-icon">🎉</span>
+          <strong>Pesanan berhasil dikirim!</strong>
+          <p style="margin-top:0.5rem;">Kami akan menghubungimu via WhatsApp dalam 1×24 jam. Terima kasih telah mempercayai HOPS Studio!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-mark" style="width:36px;height:36px;font-size:16px;">H</div>
+        <div class="logo-text">
+          <span class="logo-name">HOPS STUDIO</span>
+          <span class="logo-sub">HONEST PRODUCT STUDIO</span>
+        </div>
+      </div>
+      <p class="footer-tagline">"Foto menarik tanpa menipu konsumen" — Mini studio foto produk untuk UMKM Semarang dan sekitarnya.</p>
+      <div style="margin-top:1.25rem;">
+        <a href="https://wa.me/6283112931086" target="_blank" class="btn btn-wa" style="display:inline-flex; font-size:13px; padding:10px 20px;">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.604L0 24l6.587-1.732A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.518-5.16-1.419l-.371-.22-3.844 1.008 1.03-3.753-.242-.386A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          0831-1293-1086
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>LAYANAN</h4>
+      <ul>
+        <li><a href="#tema">Fashion & Aksesoris</a></li>
+        <li><a href="#tema">Make Up & Skincare</a></li>
+        <li><a href="#tema">Food & Drink</a></li>
+        <li><a href="#tema">Produk Umum</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>INFORMASI</h4>
+      <ul>
+        <li><a href="#galeri">Galeri Hasil Foto</a></li>
+        <li><a href="#alur">Alur Layanan</a></li>
+        <li><a href="#harga">Paket Harga</a></li>
+        <li><a href="#booking">Pesan Sekarang</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="footer-gold">HOPS Studio</span> — Gunungpati, Semarang. All rights reserved.</span>
+    <span>Target: UMKM Online · Seller Marketplace · Dropshipper · Brand Lokal</span>
+  </div>
+</footer>
+
+<script>
+  function switchGaleri(name, el) {
+    document.querySelectorAll('.galeri-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.gtab').forEach(t => t.classList.remove('active'));
+    document.getElementById('gal-' + name).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    document.getElementById('lb-img').src = img.src.replace('w=600', 'w=1200');
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✅ ' + msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  function submitBooking() {
+    const nama = document.getElementById('nama').value.trim();
+    const wa = document.getElementById('wa').value.trim();
+    const toko = document.getElementById('toko').value.trim();
+    const jumlah = document.getElementById('jumlah').value;
+    const pengiriman = document.getElementById('pengiriman').value;
+    const catatan = document.getElementById('catatan').value.trim();
+    const temas = [...document.querySelectorAll('input[name="tema"]:checked')].map(c => c.value);
+
+    if (!nama || !wa || !jumlah || temas.length === 0) {
+      alert('Mohon lengkapi: Nama, No. WA, Tema Foto, dan Jumlah Foto terlebih dahulu.');
+      return;
+    }
+
+    const msg =
+      `Halo HOPS Studio! Saya ingin pesan foto produk 📸\n\n` +
+      `👤 Nama: ${nama}\n` +
+      `📱 WA: ${wa}\n` +
+      (toko ? `🏪 Toko/Brand: ${toko}\n` : '') +
+      `🎨 Tema: ${temas.join(', ')}\n` +
+      `📷 Jumlah: ${jumlah} foto\n` +
+      `📦 Pengiriman produk: ${pengiriman === 'antar' ? 'Antar langsung ke studio' : 'Kirim via ekspedisi'}\n` +
+      (catatan ? `📝 Catatan: ${catatan}\n` : '') +
+      `\nMohon konfirmasinya, terima kasih! 🙏`;
+
+    const waUrl = 'https://wa.me/6283112931086?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+
+    document.getElementById('formSuccess').style.display = 'block';
+    showToast('Pesanan dikirim! WhatsApp akan terbuka otomatis.');
+
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 8000);
+  }
+
+  // Smooth nav scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      e.preventDefault();
+      const el = document.querySelector(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
